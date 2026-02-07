@@ -7,7 +7,47 @@
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
+    app_config:
+        name: "Pastor Tibi Digital Library"
+        app_color: "#111a29"
+        second_color: "#14181e"
+        accent_color: "orange"
 
+
+    contact:
+        email: "godswillchinonso5@gmail.com"
+        phone: "+2348067386185"
+        whatsapp: "https://wa.me/2348067386185"
+
+
+
+
+    # =========================
+    # FILESYSTEM UPLOAD PATHS (PHP)
+    # =========================
+    upload_directories:
+        profile_image: "%kernel.project_dir%/public/uploads/profile"
+        category_image: "%kernel.project_dir%/public/uploads/category"
+        banner_image: "%kernel.project_dir%/public/uploads/banner"
+        banner_brand_image: "%kernel.project_dir%/public/uploads/brand_image"
+        flash_sales_nav_advert: "%kernel.project_dir%/public/uploads/navbar_image_advert"
+
+
+
+
+    # =========================
+    # PUBLIC PATHS (TWIG/BROWSER) i.e. files inside public/ which would be accessed with {{asset('')}}
+    # =========================
+
+    upload_public_paths:
+        profile_image: "uploads/profile"
+        category_image: "uploads/category"
+        banner_image: "uploads/banner"
+        banner_brand_image: "uploads/brand_image"
+        navbar_advert: "uploads/navbar_image_advert"
+
+        
+        
 services:
     # default configuration for services in *this* file
     _defaults:

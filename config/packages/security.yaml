@@ -7,6 +7,11 @@ security:
     providers:
         users_in_memory: { memory: null }
 
+        user_provider:
+            entity:
+                class: App\Entity\User
+                property: email
+
     firewalls:
         dev:
             # Ensure dev tools and static assets are always allowed
@@ -14,7 +19,13 @@ security:
             security: false
         main:
             lazy: true
-            provider: users_in_memory
+            provider: user_provider
+            custom_authenticators:
+                - App\Security\UserLoginAuthenticationAuthenticator
+                - App\Security\GoogleAuthenticator
+            logout:
+                path: auth_logout
+                target: auth_login
 
             # Activate different ways to authenticate:
             # https://symfony.com/doc/current/security.html#the-firewall
@@ -25,7 +36,7 @@ security:
     # Note: Only the *first* matching rule is applied
     access_control:
         # - { path: ^/admin, roles: ROLE_ADMIN }
-        # - { path: ^/profile, roles: ROLE_USER }
+        # - { path: ^/dashboard, roles: ROLE_USER }
 
 when@test:
     security:

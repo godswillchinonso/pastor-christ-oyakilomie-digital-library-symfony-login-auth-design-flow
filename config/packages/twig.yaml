@@ -1,6 +1,11 @@
 twig:
     file_name_pattern: '*.twig'
 
+    globals:
+        app_config: '%app_config%'
+        contact: '%contact%'
+        file_upload: '%upload_public_paths%'
+        
 when@test:
     twig:
         strict_variables: true

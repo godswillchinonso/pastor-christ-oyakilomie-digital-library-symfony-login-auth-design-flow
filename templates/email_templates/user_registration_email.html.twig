@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset='utf-8'>
+	<meta name='viewport' content='width=device-width, initial-scale=1'>
+	<title></title>
+</head>
+<body>
+
+	<style>
+		body{
+			background: lightgrey;
+			width: 100%;
+			height: 100%;
+		}
+		.table-wrapper{
+			width: 600px;
+			height: 100%;
+
+			padding-bottom: 10px;
+
+		}
+		h1,h2,h4,h4,h5,p{
+			margin: 0px;
+			padding: 0px;
+			font-family:Arial, Helvetica, sans-serif!important; 
+		}
+
+		@media(max-width: 768px){
+			.table-wrapper{
+				width: 100%;
+
+			}
+		}
+	</style>
+	<table border='0' align='center' class='table-wrapper' style="background:{{app_config.app_color}};">
+		<tr>
+			<td style='background:{{app_config.app_color}}; border-top-right-radius:10px; border-top-left-radius: 10px; padding: 50px 20px;' align='center' >
+				
+				<h1 style='color:white; font-family:Arial, Helvetica, sans-serif; margin: 0px;'>
+					Pastor Tibi Peters
+				</h1>
+				<p style='background:{{app_config.accent_color}}; max-width: 150px; width: 100%; padding: 10px 10px; margin-top: 10px; border-radius: 10px; font-family:Arial, Helvetica, sans-serif; font-size:18px;'>
+					Digital Library
+				</p>
+			</td>
+		</tr>
+
+		<tr>
+			<td>
+
+				<table style='background: white;width: 100%; padding: 20px 20px; margin: 0px;'  >
+					<tr>
+						<td align='center' style="padding-top: 20px;" >
+							<h2 style="font-family:Arial, Helvetica, sans-serif; font-size: 25px; margin: 0px;">
+								Welcome to the Family!
+							</h2>
+							<p style='color: #475569; font-family:Arial, Helvetica, sans-serif; font-size:18px; margin: 0px;'>
+								Your account has been successfully created.
+							</p>
+						</td>
+					</tr>
+
+					<tr>
+						<td style='padding-top: 25px; padding-inline: 10px;'>
+							<p style="font-family:Arial, Helvetica, sans-serif; font-size: 20px;">
+								Dear {{user.fullname}}
+							</p>
+							<p style='color: #475569; font-size:17px; line-height: 30px; font-family:Arial, Helvetica, sans-serif; margin: 0px;'>
+								Grace and peace be unto you! we are delighted to welcome you to the Pastor Tibi Peters Digital Library. Your spiritual journey is about to be enriched with a wealth of transformative content designed to strengthen your faith and deepen your relationship with God.
+							</p>
+						</td>
+					</tr>
+
+
+					<tr>
+						<td style='background:#F8FAFC; width: 100%; padding: 0px; border-radius: 10px; padding: 20px 20px;'>
+							<p style='color:#475569; font-family:Arial, Helvetica, sans-serif; font-size:20px;' align="center">
+								Your Account Details
+							</p>
+
+							<div style="margin-top: 15px;">
+								<p style='color: #475569; font-size:16px;font-family:Arial, Helvetica, sans-serif; margin: 0px;'>
+									Email Address
+								</p>
+								<p style='color: #475569; font-size:16px;font-family:Arial, Helvetica, sans-serif;margin: 0px;'>
+									{{user.email}}
+								</p>
+							</div>
+						</td>
+					</tr>
+
+
+					<tr>
+						<td style='padding-top:20px; padding-inline: 30px;'>
+							<p style='font-size: 19px;font-family:Arial, Helvetica, sans-serif; font-size: 20px;'>
+								Get Started
+							</p>
+						</td>
+					</tr>
+
+					<tr>
+						<td style='padding:0px 20px; '>
+							<table style="margin-top:15px;">
+						
+								<tr>
+									<td style='width:40px;'>
+										<div style='
+										    background:{{app_config.app_color}};
+										    width:30px;
+										    height:30px;
+										    color:#ffffff;
+										    text-align:center;
+										    line-height:30px;
+										    border-radius:50%;
+										    font-size:14px;
+										    font-weight:bold;
+										    font-family:Arial, Helvetica, sans-serif;
+										'>
+										    1
+										</div>
+									</td>
+									<td >
+										<p style='color:{{app_config.app_color}}; font-size:15px; font-weight:bolder; margin:0px; font-family:Arial, Helvetica, sans-serif;'>
+											Log in to your account
+										</p>
+										<p style='color: #475569; font-size:15px; margin:0px;font-family:Arial, Helvetica, sans-serif;'>
+											Use your email and password to access the library
+										</p>
+									</td>
+								</tr>
+							</table>
+
+
+
+							<table style='margin-top:20px;'>
+							
+								<tr>
+									<td style='width:40px;'>
+										<div style='
+										    background:{{app_config.app_color}};
+										    width:30px;
+										    height:30px;
+										    color:#ffffff;
+										    text-align:center;
+										    line-height:30px;
+										    border-radius:50%;
+										    font-size:14px;
+										    font-weight:bold;
+										    font-family:Arial, Helvetica, sans-serif;
+										'>
+										    2
+										</div>
+									</td>
+									<td >
+										<p style='color: {{app_config.app_color}}; font-size:15px; font-weight:bolder;margin:0px;font-family:Arial, Helvetica, sans-serif;'>
+											Browse our collection
+										</p>
+										<p style='color: #475569; font-size:15px;margin:0px;font-family:Arial, Helvetica, sans-serif;'>
+											Explore sermons, ebooks, audiobooks, and devotionals
+										</p>
+									</td>
+								</tr>
+							</table>
+
+
+
+
+
+							<table style='margin-top:20px;'>
+							
+								<tr>
+									<td style='width:40px;'>
+										<div style='
+										    background:{{app_config.app_color}};
+										    width:30px;
+										    height:30px;
+										    color:#ffffff;
+										    text-align:center;
+										    line-height:30px;
+										    border-radius:50%;
+										    font-size:14px;
+										    font-weight:bold;
+										    font-family:Arial, Helvetica, sans-serif;
+										'>
+										    3
+										</div>
+									</td>
+									<td >
+										<p style='color: {{app_config.app_color}}; font-size:15px; font-weight:bolder;margin: 0px;font-family:Arial, Helvetica, sans-serif;'>
+											Start your journey
+										</p>
+										<p style='color: #475569; font-size:15px; margin: 0px; font-family:Arial, Helvetica, sans-serif;'>
+											Save favorites and track your spiritual growth
+										</p>
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+				</table>
+				
+			</td>
+		</tr>
+
+		<tr>
+			<td align='center' style='padding:20px 10px;'>
+				<p style='font-size:15px;'>
+					<span style='color:white;'>Need help? Contact us at </span>
+					<a href='' style='color:{{app_config.accent_color}}; font-weight: bolder;'>info@pastortibipeters.online</a>
+				</p>
+
+				<p style='font-size:12px; margin-top: 20px; color:#475569;'>
+					© 2024 Pastor Tibi Peters Digital Library. All rights reserved.
+				</p>
+			</td>
+		</tr>
+	</table>
+</body>
+</html>

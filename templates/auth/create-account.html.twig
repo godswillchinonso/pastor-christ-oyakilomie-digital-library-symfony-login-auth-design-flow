@@ -1,0 +1,243 @@
+{% extends ('base.html.twig') %}
+
+
+{% block body %}
+	<style>
+		p,small,label,input{
+			margin: 0px!important;
+			padding-top: 0px;
+			font-family: Poppins;
+			font-size: 14px;
+		}
+		input{
+			padding-inline: 10px;
+			font-size: 14px!important;
+		}
+		.container{
+			padding-top: 50px;
+			padding-inline: 10px;
+		}
+		.container .form-container{
+			border-radius: 10px;
+			box-shadow: 0px 0px 5px  #0002;
+		}
+
+		.container .form-container h1{
+			font-family: Montserrat;
+			font-size:25px;
+			margin: 0px;
+			padding: 0px;
+		}
+		.container .form-container .show-navigation-btn{
+			background:{{app_config.second_color}};
+			height: 60px;
+			margin-top: 10px;
+			border-radius: 10px;
+			display: flex;
+			justify-content: flex-start;
+			align-items: center;
+			gap: 20px;
+		}
+
+		.container .form-container .show-navigation-btn .reg_btn{
+			background: white;
+		}
+
+		.container .col-md-6 .show-navigation-btn .login_btn{
+			background:{{app_config.accent_color}};
+		}
+
+
+		.container .form-container .icon{
+			position: absolute;
+			right: 70px;
+			margin-top: -25px;
+		}
+	</style>
+	<div class="container">
+		<div class="row">
+			<div class="col-md-6 offset-md-3 bg-light form-container">
+				<a href="{{path('auth_login')}}" class="btn btn  m-3 text-white" style="background:{{app_config.app_color}};">
+					<i class="fas fa-arrow-left"></i>
+				</a>
+				<div class="pt-1 pb-4 px-4">
+					<div class="d-flex">
+						<div>
+							<img src="{{asset('asset/img/favicon/logo.png')}}" width="50px">
+						</div>
+
+						<div class="ml-3">
+							<h1>{{app_config.name}}</h1>
+							<p>Create your account to continue</p>
+						</div>
+					</div>
+
+					<!-- create account and login as -->
+					<div class="show-navigation-btn p-3">
+						<a class="btn btn reg_btn btn-sm" href="{{path('auth_create_account')}}">
+							Create Account
+						</a>
+						<a class="btn btn login_btn btn-sm" href="{{path('auth_login')}}">
+							Log in
+						</a>
+					</div>
+
+					<!-- form -->
+					<style>
+						.show-error ul{
+							list-style: none;
+							color: red;
+							font-family: poppins;
+							font-size: 13px;
+						}
+					</style>
+
+					{% for color, messages in app.flashes %}
+					    {% for message in messages %}
+					        <div class="alert alert-{{ color }} alert-dismissible fade show" role="alert">
+					            {{ message }}
+					            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+					                <span aria-hidden="true">&times;</span>
+					            </button>
+					        </div>
+					    {% endfor %}
+					{% endfor %}
+
+					{{ form_start(form, {'method' : "post", 'action':path('post_auth_create_account') } ) }}
+					 	<div class="form-group">
+					 		{{ form_label(form.fullname) }}
+					 		{{ form_widget(form.fullname, {'attr': {'class': 'form-control', 'field':'fullname' }}) }}
+					 		<div class="show-error">
+					 		    {{ form_errors(form.fullname) }}
+					 		</div>
+					 	</div>
+
+					 	<div class="form-group">
+					 		{{ form_label(form.username) }}
+					 		{{ form_widget(form.username, {'attr': {'class': 'form-control', 'field':'username' }}) }}
+					 		<div class="show-error">
+					 		    {{ form_errors(form.username) }}
+					 		</div>
+					 	</div>
+
+
+					 	<div class="form-group">
+					 		{{ form_label(form.email) }}
+					 		{{ form_widget(form.email, {'attr': {'class': 'form-control', 'field':'email' }}) }}
+					 		<div class="show-error">
+					 		    {{ form_errors(form.email) }}
+					 		</div>
+					 	</div>
+
+
+
+					 	<div class="form-group">
+					 		{{ form_label(form.phone) }}
+					 		{{ form_widget(form.phone, {'attr': {'class': 'form-control', 'field':'phone' }}) }}
+					 		<div class="show-error">
+					 		    {{ form_errors(form.phone) }}
+					 		</div>
+					 	</div>
+
+
+					 	<div class="form-group">
+					 		{{ form_label(form.country) }}
+					 		{{ form_widget(form.country, {'attr': {'class': 'custom-select', 'field':'country' }}) }}
+					 		<div class="show-error">
+					 		    {{ form_errors(form.country) }}
+					 		</div>
+					 	</div>
+
+					 	<div class="form-group">
+					 		{{ form_label(form.password) }}
+					 		{{ form_widget(form.password,{'attr':{'class': 'form-control password', 'field':'password' }}) }}
+					 		<i class="fas fa-eye icon" onclick="togglePassword(this, '.password')" ></i>
+
+					 		<div class="show-error">
+					 		    {{ form_errors(form.password) }}
+					 		</div>
+					 	</div>
+
+					 	<div class="form-group">
+					 	    <button class="btn btn text-white btn-lg btn-block" type="submit"
+					 	            style="background:{{ app_config.app_color }};font-family: Poppins; font-size:15px;">
+					 	       	Create New Account
+					 	    </button>
+					 	</div>
+					{{ form_end(form) }}
+
+
+					<p align="center">
+						Already have an account?
+						<a href="{{path('auth_login')}}"  style="color:{{app_config.app_color}};">Sign in</a>
+					</p>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+
+	<div class="container-fluid mt-3">
+		<div class="row">
+			<div class="col-md-6 offset-md-3" >
+				<div  align="center">
+					<a href="" class="text-muted" style="text-decoration:none;">Terms & Conditions</a> |
+					<a href="" class="text-muted" style="text-decoration:none;" class="ml-2">Privacy Policy</a>
+				</div>
+				<p class="text-muted text-center mt-2 mb-5">
+					&copy; {{ "now"|date("Y") }} {{app_config.name}}. All Rights Reserved.
+
+				</p>
+			</div>
+		</div>
+	</div>
+
+
+
+
+	<script>
+		function togglePassword(caller,selector){
+			let password= document.querySelector(selector);
+			let type=password.getAttribute("type")==="password" ? "text" : "password";
+
+			password.setAttribute("type",type);
+
+			// Toggle icon
+			caller.classList.toggle("fa-eye");
+			caller.classList.toggle("fa-eye-slash");
+		}
+	</script>
+
+
+	<script>
+		document.querySelectorAll(".form-control").forEach(function(input){
+			input.addEventListener("keyup",function(){
+				let field=input.getAttribute("field");
+				let value =input.value;
+
+				let form_data = new FormData();
+				form_data.set("field",field);
+				form_data.set("value",value);
+
+
+
+				axios({
+					url:"/auth/create-account/check-input",
+					method:"POST",
+					data:form_data
+				})
+
+				.then(function(response){
+					
+					let formGroup = input.parentElement; // .form-group
+					let errorBox  = formGroup.querySelector(".show-error");
+
+					errorBox.style.color="red"
+					errorBox.innerHTML = response.data.message ?? response.data;
+				})
+			})
+		})
+	</script>
+
+{% endblock %}

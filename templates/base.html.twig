@@ -1,17 +1,200 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
 
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
-    </head>
-    <body>
-        {% block body %}{% endblock %}
-    </body>
+    {% block seo %}
+        <!-- page title -->
+        {% if seo is defined and seo.page_title is defined %}
+            {{seo.page_title| raw}}
+        {% endif %}
+
+
+
+        <!-- page description -->
+        {% if seo is defined and seo.description is defined %}
+            {{seo.description| raw}}
+        {% endif %}
+
+
+        <!--page canonical -->
+        {% if seo is defined and seo.canonical is defined %}
+            {{seo.canonical| raw}}
+        {% endif %}
+
+        <!--page robots -->
+        {% if seo is defined and  seo.robots is defined %}
+            {{seo.robots| raw}}
+        {% endif %}
+
+
+        <!--page robots -->
+        {% if seo is defined and seo.author is defined %}
+            {{seo.author| raw}}
+        {% endif %}
+
+
+        <!--page keywords -->
+        {% if seo is defined and seo.keywords is defined %}
+            {{seo.keywords| raw}}
+        {% endif %}
+
+
+
+        <!-- facebook optimisation -->
+        {% if seo is defined and seo.facebook.title is defined %}
+            {{seo.facebook.title| raw}}
+        {% endif %}
+
+        {% if seo is defined and seo.facebook.type is defined %}
+            {{seo.facebook.type| raw}}
+        {% endif %}
+
+        {% if seo is defined and seo.facebook.description is defined %}
+            {{seo.facebook.description| raw}}
+        {% endif %}
+
+        {% if seo is defined and seo.facebook.site_name is defined %}
+            {{seo.facebook.site_name| raw}}
+        {% endif %}
+
+        {% if seo is defined and seo.facebook.canonical is defined %}
+            {{seo.facebook.canonical| raw}}
+        {% endif %}
+
+        {% if seo is defined and seo.facebook.image is defined %}
+            {{seo.facebook.image| raw}}
+        {% endif %}
+
+
+        <!-- twitter -->
+        {% if seo is defined and seo.twitter.title is defined %}
+            {{seo.twitter.title| raw}}
+        {% endif %}
+
+        {% if seo is defined and seo.twitter.card is defined %}
+            {{seo.twitter.card| raw}}
+        {% endif %}
+
+        {% if seo is defined and seo.twitter.canonical is defined %}
+            {{seo.twitter.canonical| raw}}
+        {% endif %}
+
+        {% if seo is defined and seo.twitter.description is defined %}
+            {{seo.twitter.description| raw}}
+        {% endif %}
+
+        {% if seo is defined and seo.twitter.image is defined %}
+            {{seo.twitter.image| raw}}
+        {% endif %}
+
+
+
+    {% endblock %}
+
+
+
+
+    {% block stylesheet %}
+        <link rel="stylesheet" href="{{asset('asset/css/all.min.css')}}">
+
+        {# bootstrap stylesheet #}
+        <link rel="stylesheet" href="{{asset('asset/css/bootstrap-four.min.css')}}">
+        <link rel="stylesheet" href="{{asset('asset/css/bootstrap-five.min.css')}}">
+        
+        {# owlcarousel stylesheet #}
+        <link rel="stylesheet" href="{{asset('asset/css/owl.carousel.min.css')}}">
+        <link rel="stylesheet" href="{{asset('asset/css/owl.theme.default.min.css')}}">
+
+        {# sweetalert2 stylesheet #}
+        <link rel="stylesheet" href="{{asset('asset/css/sweetalert2.min.css')}}">
+
+        {# hover stylesheet #}
+        <link rel="stylesheet" href="{{asset('asset/css/hover.min.css')}}">
+
+    {% endblock %}
+
+    {% block favicon %}
+        <link rel="icon" type="image/png" href="{{asset('asset/img/favicon/logo.png')}}">
+
+
+        <link rel="apple-touch-icon" href="{{asset('asset/img/favicon/logo.png')}}">
+
+
+        <link rel="mask-icon" href="{{asset('asset/img/favicon/logo.png')}}" color="white">
+    {% endblock %}
+
+
+
+    {% block script %}
+        {# jQuery script #}
+        <script src="{{asset('asset/js/jquery-3.7.1.min.js')}}"></script>
+        {# bootstrap script #}
+        <script src="{{asset('asset/js/bootstrap-four.bundle.min.js')}}"></script>
+        <script src="{{asset('asset/js/bootstrap-five.bundle.min.js')}}"></script>
+
+        {# chart script #}
+        <script src="{{asset('asset/js/chart.min.js')}}"></script>
+
+        {# axios script #}
+        <script src="{{asset('asset/js/axios.min.js')}}"></script>
+
+        {# sweetalert2 script #}
+        <script src="{{asset('asset/js/sweetalert2.min.js')}}"></script>
+
+        {# scrollreveal script #}
+        <script src="{{asset('asset/js/scrollreveal.min.js')}}"></script>
+
+        {# owlcarousel script #}
+        <script src="{{asset('asset/js/owl.carousel.min.js')}}"></script>
+    {% endblock %}
+    
+
+    {% block google_font %}
+        <!-- Anton Font -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+
+
+
+        <!-- Roboto Font -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+
+        <!-- Poppins Font -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+
+
+
+        <!-- Montserrat Font -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    {% endblock %}
+
+
+
+    {% block css_code %}
+    {% endblock %}
+</head>
+<body style="background:{{app_config.app_color}}; cursor: default;">
+    {% block body %}
+
+    {% endblock %}
+
+
+    
+
+    {% block javascript %}
+
+    {% endblock %}
+</body>
 </html>
